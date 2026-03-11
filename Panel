@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Counter Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .date-display {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .description-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .description-section label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .description-section input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .sections-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            border: 2px solid #333;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-decoration: underline;
+        }
+
+        .size-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            justify-content: space-between;
+        }
+
+        .size-label {
+            width: 60px;
+            font-weight: bold;
+            min-width: 60px;
+        }
+
+        .counter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .counter-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-minus, .btn-plus, .btn-double-plus {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-plus {
+            background: #51cf66;
+        }
+
+        .btn-double-plus {
+            background: #4c6ef5;
+            width: 50px;
+            font-size: 12px;
+        }
+
+        .btn-minus:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .btn-plus:hover {
+            background: #40c057;
+            transform: scale(1.05);
+        }
+
+        .btn-double-plus:hover {
+            background: #364be7;
+            transform: scale(1.05);
+        }
+
+        .counter-value {
+            width: 50px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            min-height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .full-width-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .full-width-section .section {
+            flex: 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #228be6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1971c2;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        .btn-share {
+            background: #ffa500;
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+        }
+
+        .btn-share:hover {
+            background: #ff8c00;
+        }
+
+        .results-section {
+            display: none;
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 5px;
+            border: 2px solid #333;
+            margin-bottom: 20px;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .results-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .results-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .results-column h3 {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .results-column .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .results-column .result-item .label {
+            font-weight: bold;
+        }
+
+        .results-column .result-item .value {
+            font-weight: bold;
+        }
+
+        .results-button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .hide-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Panel Counter Tracker</h1>
+            <div class="date-display" id="dateDisplay"></div>
+        </div>
+
+        <div class="description-section">
+            <label for="projectName">Name:</label>
+            <input type="text" id="projectName" placeholder="Enter project name">
+            <label for="projectDesc" style="margin-top: 10px;">Description:</label>
+            <input type="text" id="projectDesc" placeholder="Enter description">
+        </div>
+
+        <div class="sections-wrapper">
+            <!-- FRONT SECTION -->
+            <div class="section">
+                <h2>Front</h2>
+                <div id="frontSection"></div>
+            </div>
+
+            <!-- BACK SECTION -->
+            <div class="section">
+                <h2>Back</h2>
+                <div id="backSection"></div>
+            </div>
+        </div>
+
+        <div class="full-width-section">
+            <!-- SLEEVE SECTION -->
+            <div class="section">
+                <h2>Sleeve</h2>
+                <div id="sleeveSection"></div>
+            </div>
+
+            <!-- HOOD SECTION -->
+            <div class="section">
+                <h2>Hood</h2>
+                <div id="hoodSection"></div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="showResults()">DONE - Show Results</button>
+            <button class="btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+
+        <!-- RESULTS SECTION -->
+        <div class="results-section" id="resultsSection">
+            <div class="results-header" id="resultsHeader"></div>
+            <div class="results-content" id="resultsContent"></div>
+            <div class="results-button-group">
+                <button class="btn-share" onclick="shareToEmail()">Share to Boss</button>
+                <button class="btn-secondary" onclick="hideResults()">Back to Form</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sizes = ['12', '14', '16', '18', '20', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
+        const sections = ['front', 'back', 'sleeve', 'hood'];
+        const counters = {};
+
+        // Initialize counters
+        function initializeCounters() {
+            sections.forEach(section => {
+                counters[section] = {};
+                sizes.forEach(size => {
+                    counters[section][size] = 0;
+                });
+            });
+        }
+
+        // Create counter HTML
+        function createCounterHTML(section, size) {
+            return `
+                <div class="size-row">
+                    <span class="size-label">${size}:</span>
+                    <div class="counter-group">
+                        <div class="counter-buttons">
+                            <button class="btn-minus" onclick="decrementCounter('${section}', '${size}')">−</button>
+                            <button class="btn-plus" onclick="incrementCounter('${section}', '${size}')">+</button>
+                            <button class="btn-double-plus" onclick="addTenCounter('${section}', '${size}')">+10</button>
+                        </div>
+                        <div class="counter-value" id="counter-${section}-${size}">0</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render all sections
+        function renderSections() {
+            sections.forEach(section => {
+                const container = document.getElementById(section + 'Section');
+                container.innerHTML = sizes.map(size => createCounterHTML(section, size)).join('');
+            });
+        }
+
+        // Increment counter
+        function incrementCounter(section, size) {
+            counters[section][size]++;
+            updateDisplay(section, size);
+        }
+
+        // Decrement counter
+        function decrementCounter(section, size) {
+            if (counters[section][size] > 0) {
+                counters[section][size]--;
+                updateDisplay(section, size);
+            }
+        }
+
+        // Add 10 to counter
+        function addTenCounter(section, size) {
+            counters[section][size] += 10;
+            updateDisplay(section, size);
+        }
+
+        // Update display
+        function updateDisplay(section, size) {
+            document.getElementById(`counter-${section}-${size}`).textContent = counters[section][size];
+        }
+
+        // Show results
+        function showResults() {
+            const frontTotal = calculateTotal('front');
+            const sleeveTotal = calculateTotal('sleeve');
+            const hoodTotal = calculateTotal('hood');
+
+            const resultsHTML = generateResultsHTML(frontTotal, sleeveTotal, hoodTotal);
+            document.getElementById('resultsContent').innerHTML = resultsHTML;
+            
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('resultsHeader').textContent = `${dateStr} Results`;
+            
+            document.getElementById('resultsSection').classList.add('show');
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        // Calculate total for a section
+        function calculateTotal(section) {
+            const total = {};
+            sizes.forEach(size => {
+                const count = counters[section][size];
+                if (count > 0) {
+                    total[size] = count;
+                }
+            });
+            return total;
+        }
+
+        // Generate results HTML
+        function generateResultsHTML(frontTotal, sleeveTotal, hoodTotal) {
+            const frontHTML = generateResultColumn('Front', frontTotal);
+            const sleeveHTML = generateResultColumn('Sleeve', sleeveTotal);
+            const hoodHTML = generateResultColumn('Hood', hoodTotal);
+
+            return `
+                ${frontHTML}
+                ${sleeveHTML}
+                ${hoodHTML}
+            `;
+        }
+
+        // Generate single result column
+        function generateResultColumn(title, data) {
+            let html = `<div class="results-column"><h3>${title}</h3>`;
+            
+            sizes.forEach(size => {
+                const count = data[size] || 0;
+                html += `
+                    <div class="result-item">
+                        <span class="label">${size}:</span>
+                        <span class="value">${count}</span>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            return html;
+        }
+
+        // Hide results
+        function hideResults() {
+            document.getElementById('resultsSection').classList.remove('show');
+            window.scrollTo(0, 0);
+        }
+
+        // Reset form
+        function resetForm() {
+            initializeCounters();
+            renderSections();
+            document.getElementById('projectName').value = '';
+            document.getElementById('projectDesc').value = '';
+            hideResults();
+        }
+
+        // Share to email
+        function shareToEmail() {
+            const projectName = document.getElementById('projectName').value || 'Panel Count Report';
+            const projectDesc = document.getElementById('projectDesc').value || '';
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            const frontTotal = calculateTotal('front');
+            const sleeveTotal = calculateTotal('sleeve');
+            const hoodTotal = calculateTotal('hood');
+
+            let emailBody = `Panel Counter Report\n\n`;
+            emailBody += `Date: ${dateStr}\n`;
+            emailBody += `Project: ${projectName}\n`;
+            emailBody += `Description: ${projectDesc}\n\n`;
+            
+            emailBody += `FRONT\n`;
+            sizes.forEach(size => {
+                const count = frontTotal[size] || 0;
+                if (count > 0) {
+                    emailBody += `${size}: ${count}\n`;
+                }
+            });
+            
+            emailBody += `\nSLEEVE\n`;
+            sizes.forEach(size => {
+                const count = sleeveTotal[size] || 0;
+                if (count > 0) {
+                    emailBody += `${size}: ${count}\n`;
+                }
+            });
+            
+            emailBody += `\nHOOD\n`;
+            sizes.forEach(size => {
+                const count = hoodTotal[size] || 0;
+                if (count > 0) {
+                    emailBody += `${size}: ${count}\n`;
+                }
+            });
+
+            // Using Gmail API through mailto with encoded subject and body
+            const subject = `Panel Count Report - ${projectName}`;
+            const encodedBody = encodeURIComponent(emailBody);
+            const encodedSubject = encodeURIComponent(subject);
+            const mailtoLink = `https://mail.google.com/mail/u/0/?view=cm&fs=1&to=Bajingdelima9@gmail.com&su=${encodedSubject}&body=${encodedBody}`;
+
+            // Open Gmail compose window
+            window.open(mailtoLink, '_blank');
+        }
+
+        // Set current date
+        function updateDate() {
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('dateDisplay').textContent = `Date: ${dateStr}`;
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCounters();
+            renderSections();
+            updateDate();
+        });
+    </script>
+</body>
+</html>
